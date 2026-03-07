@@ -7,9 +7,13 @@ use Illuminate\Http\Request;
 
 class GameController extends Controller
 {
-    public function show()
+    public function show(string $date)
     {
-        $seed = intval(date('Ymd'));
+        if ($date == 'today') {
+            $seed = intval(date('Ymd'));
+        } else {
+            $seed = $date;
+        }
 
         $events = Event::query()
             ->orderByRaw("md5(id::text || ?)", [$seed])
