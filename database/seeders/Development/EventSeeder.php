@@ -9,6 +9,6 @@ class EventSeeder extends Seeder
 {
     public function run()
     {
-        Event::factory()->count(20)->create();
+        Event::factory()->count(50)->create();
     }
 }
