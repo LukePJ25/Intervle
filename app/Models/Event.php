@@ -18,19 +18,34 @@ class Event extends Model
 
     public function scopeDailyRandom($query, $seed)
     {
+        $count = $this->getCountFromSeed($seed);
+
         return $query
             ->orderByRaw("md5(id::text || ?)", [$seed])
-            ->limit(5);
+            ->limit($count);
     }
 
     public function scopeDailyRandomOrdered($query, $seed)
     {
+        $count = $this->getCountFromSeed($seed);
+
         $sub = self::query()
             ->orderByRaw("md5(id::text || ?)", [$seed])
-            ->limit(5);
+            ->limit($count);
 
         return $query
             ->fromSub($sub, 'daily_events')
             ->orderBy('date', 'asc');
+    }
+
+    private function getCountFromSeed($seed)
+    {
+        $difficultyMapping = [
+            'easy' => 5,
+            'medium' => 7,
+            'hard' => 10,
+        ];
+
+        return $difficultyMapping[(preg_replace('/[0-9]+/', '', $seed))];
     }
 }

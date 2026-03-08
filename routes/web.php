@@ -4,8 +4,9 @@ use App\Http\Controllers\GameController;
 
 use Illuminate\Support\Facades\Route;
 
-Route::redirect('/', '/today');
+Route::redirect('/', '/easy/today');
+Route::redirect('/today', '/easy/today');
 
-Route::get('/{date}', [GameController::class, 'show']);
+Route::get('/{difficulty}/{date}', [GameController::class, 'show']);
 
-Route::post('/{date}/submit', [GameController::class, 'submit']);
+Route::post('/{difficulty}/{date}/submit', [GameController::class, 'submit']);

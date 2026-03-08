@@ -2,7 +2,7 @@ import './bootstrap';
 
 
 document.addEventListener('DOMContentLoaded', () => {
-    if (/^\/(today|\d{8})\/?$/.test(window.location.pathname)) {
+    if (/^\/(easy|medium|hard)\/(today|\d{8})\/?$/.test(window.location.pathname)) {
         const currentDate = window.location.pathname;
 
         const eventsContainer = document.getElementById('events-container');
