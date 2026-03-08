@@ -25,9 +25,12 @@ class Event extends Model
 
     public function scopeDailyRandomOrdered($query, $seed)
     {
-        return $query
+        $sub = self::query()
             ->orderByRaw("md5(id::text || ?)", [$seed])
-            ->limit(5)
-            ->orderBy('date', 'desc');
+            ->limit(5);
+
+        return $query
+            ->fromSub($sub, 'daily_events')
+            ->orderBy('date', 'asc');
     }
 }
