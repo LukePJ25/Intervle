@@ -5,12 +5,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const currentDate = window.location.pathname;
 
         const eventsContainer = document.getElementById('events-container');
-        if (eventsContainer) {
-            const eventContainers = eventsContainer.querySelectorAll('.event-container');
-            eventContainers.forEach(eventContainer => {
-                // will add dragging logic later
-            });
-        }
+        const eventContainers = eventsContainer.querySelectorAll('.event-container');
+
+        eventContainers.forEach(eventContainer => {
+            // will add dragging logic later
+        });
 
         const submitOrderBtn = document.getElementById('submit-order-button');
 
@@ -30,10 +29,21 @@ document.addEventListener('DOMContentLoaded', () => {
                 })
                     .then(res => res.json())
                     .then(data => {
-                        console.log(data);
+                        displayResults(data)
                     });
 
                 submitOrderBtn.remove();
+            });
+        }
+
+        function displayResults(results) {
+            eventsContainer.querySelectorAll('.event-container').forEach(function(eventContainer, index) {
+                const enteredEvent = eventContainer.getAttribute('data-event');
+                if (results.correct_order[index] === + enteredEvent) {
+                    eventContainer.className += ' event-correct';
+                } else {
+                    eventContainer.className += ' event-incorrect';
+                }
             });
         }
     }

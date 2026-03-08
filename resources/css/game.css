@@ -26,3 +26,12 @@
     opacity: 40%;
     scale: 110%;
 }
+
+.event-correct {
+    background: var(--background-event-card-correct);
+    outline: var(--border-event-card-correct);
+}
+.event-incorrect {
+    background: var(--background-event-card-incorrect);
+    outline: var(--border-event-card-incorrect);
+}

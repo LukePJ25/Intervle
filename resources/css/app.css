@@ -28,8 +28,8 @@
     --border-event-card-idle: 1px solid #969696;
     --border-event-card-hover: 1px solid #797979;
     --border-event-card-click: 1px solid #575757;
-    --border-event-card-correct: 1px solid #83d287;
-    --border-event-card-incorrect: 1px solid #d78486;
+    --border-event-card-correct: 1px solid #509d54;
+    --border-event-card-incorrect: 1px solid #a64f51;
 }
 
 html {
