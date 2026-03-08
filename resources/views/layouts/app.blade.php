@@ -6,12 +6,13 @@
         <title>{{ config('app.name', 'Intervle') }}</title>
 
         @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
-            @vite(['resources/css/app.css', 'resources/js/app.js'])
+            @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/css/game.css'])
         @endif
     </head>
     <body>
         <header>
-            <a href="/"><img alt="{{ config('app.name', 'Intervle') }} Logo" src="{{ asset('storage/logo.png') }}"></a>
+            <!--<a href="/"><img alt="{{ config('app.name', 'Intervle') }} Logo" src="{{ asset('storage/logo.png') }}"></a>-->
+            <h1>{{ config('app.name', 'Intervle') }}</h1>
         </header>
 
         <main>

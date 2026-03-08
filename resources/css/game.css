@@ -1,0 +1,28 @@
+#events-container {
+    max-width: var(--event-container-width);
+    margin: auto;
+}
+
+.event-container {
+    background: var(--background-event-card-idle);
+    outline: var(--border-event-card-idle);
+    border-radius: var(--border-radius-standard);
+    margin: 8px;
+    padding: 12px;
+    text-align: left;
+
+    cursor: grab;
+    transition: 0.1s ease;
+}
+.event-container:hover {
+    background: var(--background-event-card-hover);
+    outline: var(--border-event-card-hover);
+}
+.event-container:active {
+    background: var(--background-event-card-click);
+    outline: var(--border-event-card-click);
+
+    cursor: grabbing;
+    opacity: 40%;
+    scale: 110%;
+}
