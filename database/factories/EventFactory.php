@@ -11,9 +11,12 @@ class EventFactory extends Factory
 
     public function definition(): array
     {
+        $date = $this->faker->date();
+        $description = 'An event which occured on the day ' . $date;
+
         return [
-            'date' => $this->faker->date(),
-            'description' => $this->faker->sentence(),
+            'date' => $date,
+            'description' => $description,
         ];
     }
 }
