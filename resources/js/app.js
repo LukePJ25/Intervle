@@ -1,5 +1,22 @@
 import './bootstrap';
 
+function initialiseDifficultySelector() {
+    const selector = document.getElementById('difficulty-selector');
+    const options = selector.querySelectorAll('option');
+    const currentGame = (window.location.pathname).split('/');
+    const difficulty = currentGame[1];
+    const date = currentGame[2];
+
+    options.forEach(option => {
+       if (option.getAttribute('value') === difficulty) {
+           option.selected = true;
+       }
+    });
+
+    selector.addEventListener('change', () => {
+        window.location = '/' + selector.value + '/' + date;
+    });
+}
 
 document.addEventListener('DOMContentLoaded', () => {
     if (/^\/(easy|medium|hard)\/(today|\d{8})\/?$/.test(window.location.pathname)) {
@@ -7,6 +24,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const eventsContainer = document.getElementById('events-container');
         const eventContainers = eventsContainer.querySelectorAll('.event-container');
+
+        initialiseDifficultySelector();
 
         function reorderItem(item, direction) {
             const parent = item.parentNode;

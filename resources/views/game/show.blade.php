@@ -5,7 +5,13 @@
 @section('content')
 
 <div class="page-section">
-    <hr>
+
+    <select id="difficulty-selector">
+        <option value="easy">Easy</option>
+        <option value="medium">Medium</option>
+        <option value="hard">Hard</option>
+    </select>
+
     <div id="game-section">
         <span class="events-info">Earliest...</span>
         <div id="events-container">
@@ -28,7 +34,7 @@
         <button id="submit-order-button">Submit</button>
         <span id="score-display" class="hidden"></span>
     </div>
-    <hr>
+
 </div>
 
 @endsection
