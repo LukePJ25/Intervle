@@ -26,6 +26,7 @@
         <span class="events-info">Most recent...</span>
         <br>
         <button id="submit-order-button">Submit</button>
+        <span id="score-display" class="hidden"></span>
     </div>
     <hr>
 </div>

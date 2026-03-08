@@ -64,14 +64,20 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         function displayResults(results) {
+            let score = 0;
             eventsContainer.querySelectorAll('.event-container').forEach(function(eventContainer, index) {
                 const enteredEvent = eventContainer.getAttribute('data-event');
                 if (results.correct_order[index] === + enteredEvent) {
+                    score++;
                     eventContainer.className += ' event-correct';
                 } else {
                     eventContainer.className += ' event-incorrect';
                 }
             });
+
+            const scoreDisplay = document.getElementById('score-display')
+            scoreDisplay.innerHTML = ('Final Score: ' + score);
+            scoreDisplay.className = '';
         }
     }
 });

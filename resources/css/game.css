@@ -64,3 +64,9 @@
     border-width: 0 0 1px 0;
 }
 
+#score-display {
+    font-size: 24px;
+    font-weight: bold;
+    opacity: 100%;
+    color: #0a4f0a;
+}
