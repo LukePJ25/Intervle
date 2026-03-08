@@ -19,6 +19,9 @@
     --background-standard: #e0e0e0;
     --background-backdrop: #bebebe;
 
+    --text-primary: #000000;
+    --text-secondary: #4b4b4b;
+
     --background-event-card-idle: #ffffff;
     --background-event-card-hover: #eeeeee;
     --background-event-card-click: #dddddd;
@@ -35,6 +38,8 @@
 html {
     font-size: var(--font-size-standard);
     background: var(--background-backdrop);
+
+    color: var(--text-primary);
 }
 
 body {
@@ -48,4 +53,10 @@ body {
 
 header {
     padding: 12px;
+}
+
+hr {
+    border-color: var(--text-secondary);
+    width: 90%;
+    margin: auto;
 }

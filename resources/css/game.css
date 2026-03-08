@@ -3,6 +3,10 @@
     margin: auto;
 }
 
+#game-section {
+    margin: 16px;
+}
+
 .event-container {
     background: var(--background-event-card-idle);
     outline: var(--border-event-card-idle);
@@ -34,4 +38,8 @@
 .event-incorrect {
     background: var(--background-event-card-incorrect);
     outline: var(--border-event-card-incorrect);
+}
+
+.events-info {
+    color: var(--text-secondary);
 }
