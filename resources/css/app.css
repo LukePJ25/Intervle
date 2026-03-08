@@ -22,9 +22,13 @@
     --text-primary: #000000;
     --text-secondary: #4b4b4b;
 
-    --background-event-card-idle: #ffffff;
-    --background-event-card-hover: #eeeeee;
-    --background-event-card-click: #dddddd;
+    --background-card-control-idle: #eeeeee;
+    --background-card-control-idle: linear-gradient(0deg, rgb(203, 203, 203) 0%, rgb(187, 187, 187) 50%, rgb(213, 213, 213) 51%, rgb(222, 222, 222) 100%);
+    --background-card-control-hover: #f8f8f8;
+    --background-card-control-click: #c2c2c2;
+
+    --background-event-card-idle: #DDDDDD;
+    --background-event-card-idle: linear-gradient(0deg,rgba(221, 221, 221, 1) 0%, rgba(220, 220, 220, 1) 50%, rgba(230, 230, 230, 1) 51%, rgba(250, 250, 250, 1) 100%);
     --background-event-card-correct: #acecae;
     --background-event-card-incorrect: #ecacae;
 
@@ -35,6 +39,7 @@
     --border-event-card-incorrect: 1px solid #a64f51;
 
     --box-shadow-standard: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    --box-shadow-shimmer: inset 0 0 2px 1px rgb(255, 255, 255);
 }
 
 html {
@@ -72,3 +77,15 @@ button {
     border-radius: var(--border-radius-standard);
     box-shadow: var(--box-shadow-standard);
 }
+
+button:hover {
+    background: var(--background-card-control-hover);
+    box-shadow: var(--box-shadow-standard), var(--box-shadow-shimmer);
+}
+
+button:active {
+    background: var(--background-card-control-click);
+    box-shadow: inset var(--box-shadow-standard);
+}
+
+

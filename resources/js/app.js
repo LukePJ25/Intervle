@@ -1,5 +1,6 @@
 import './bootstrap';
 
+
 document.addEventListener('DOMContentLoaded', () => {
     if (/^\/(today|\d{8})\/?$/.test(window.location.pathname)) {
         const currentDate = window.location.pathname;
@@ -7,8 +8,31 @@ document.addEventListener('DOMContentLoaded', () => {
         const eventsContainer = document.getElementById('events-container');
         const eventContainers = eventsContainer.querySelectorAll('.event-container');
 
+        function reorderItem(item, direction) {
+            const parent = item.parentNode;
+
+            if (direction === -1) { // move up
+                const prev = item.previousElementSibling;
+                if (prev) {
+                    parent.insertBefore(item, prev);
+                }
+            }
+
+            if (direction === 1) { // move down
+                const next = item.nextElementSibling;
+                if (next) {
+                    parent.insertBefore(next, item);
+                }
+            }
+        }
+
         eventContainers.forEach(eventContainer => {
-            // will add dragging logic later
+            eventContainer.querySelector('.reorder-up-btn').addEventListener('click', () => {
+                reorderItem(eventContainer, -1);
+            });
+            eventContainer.querySelector('.reorder-down-btn').addEventListener('click', () => {
+                reorderItem(eventContainer, 1);
+            });
         });
 
         const submitOrderBtn = document.getElementById('submit-order-button');
@@ -32,6 +56,9 @@ document.addEventListener('DOMContentLoaded', () => {
                         displayResults(data)
                     });
 
+                document.querySelectorAll('.reorder-controls').forEach(control => {
+                    control.remove()
+                });
                 submitOrderBtn.remove();
             });
         }

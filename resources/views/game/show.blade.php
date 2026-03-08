@@ -11,7 +11,15 @@
         <div id="events-container">
             @foreach ($events as $event)
                 <div  data-event="{{ $event->id }}" class="event-container">
-                    <span>{{ $event->description }}</span>
+                    <span class="event-description">{{ $event->description }}</span>
+                    <div class="reorder-controls">
+                        <span class="reorder-control reorder-up-btn">
+                            <span class="control-text">/\</span>
+                        </span>
+                        <span class="reorder-control reorder-down-btn">
+                            <span class="control-text">\/</span>
+                        </span>
+                    </div>
                 </div>
             @endforeach
         </div>
