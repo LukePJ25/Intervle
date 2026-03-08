@@ -50,6 +50,7 @@
     font-size: 16px;
     font-weight: bolder;
     background: var(--background-card-control-idle);
+    user-select: none;
 }
 .reorder-control:hover {
     background: var(--background-card-control-hover);
