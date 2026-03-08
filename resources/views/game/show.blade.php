@@ -12,6 +12,7 @@
             </div>
         @endforeach
     </div>
+    <button id="submit-order-button">Submit</button>
 </div>
 
 @endsection

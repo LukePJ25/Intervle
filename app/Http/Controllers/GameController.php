@@ -36,6 +36,32 @@ class GameController extends Controller
         return $seed;
     }
 
-        return view('game.show', compact('events'));
+    public function submit(Request $request, string $date)
+    {
+        $seed = $this->getSeedFromDate($date);
+
+        if ($seed == -1) {
+            return response('', 400);
+        }
+
+        $submitted = $request->input('order');
+
+        $correct = Event::dailyRandomOrdered($seed)
+            ->pluck('id')
+            ->toArray();
+
+        $results = [];
+
+        foreach ($submitted as $index => $eventId) {
+            $results[] = [
+                'id' => $eventId,
+                'correct' => ($correct[$index] ?? null) == $eventId
+            ];
+        }
+
+        return response()->json([
+            'correct_order' => $correct,
+            'results' => $results
+        ]);
     }
 }
