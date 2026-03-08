@@ -11,6 +11,8 @@
     background: var(--background-event-card-idle);
     outline: var(--border-event-card-idle);
     border-radius: var(--border-radius-standard);
+    box-shadow: var(--box-shadow-standard);
+
     margin: 8px;
     padding: 12px;
     text-align: left;

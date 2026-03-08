@@ -33,6 +33,8 @@
     --border-event-card-click: 1px solid #575757;
     --border-event-card-correct: 1px solid #509d54;
     --border-event-card-incorrect: 1px solid #a64f51;
+
+    --box-shadow-standard: 2px 2px 4px rgba(0, 0, 0, 0.5);
 }
 
 html {
@@ -45,6 +47,7 @@ html {
 body {
     background: var(--background-standard);
     max-width: var(--page-width);
+    box-shadow: var(--box-shadow-standard);
     text-align: center;
     margin: 64px auto;
     border-radius: var(--border-radius-standard);
@@ -59,4 +62,13 @@ hr {
     border-color: var(--text-secondary);
     width: 90%;
     margin: auto;
+}
+
+button {
+    margin: 16px;
+    padding: 4px 32px;
+    background: var(--background-event-card-idle);
+    outline: var(--border-event-card-idle);
+    border-radius: var(--border-radius-standard);
+    box-shadow: var(--box-shadow-standard);
 }

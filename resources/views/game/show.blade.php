@@ -16,9 +16,10 @@
             @endforeach
         </div>
         <span class="events-info">Most recent...</span>
+        <br>
+        <button id="submit-order-button">Submit</button>
     </div>
     <hr>
-    <button id="submit-order-button">Submit</button>
 </div>
 
 @endsection
