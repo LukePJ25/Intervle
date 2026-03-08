@@ -15,10 +15,7 @@ class GameController extends Controller
             return response('', 400);
         }
 
-        $events = Event::query()
-            ->orderByRaw("md5(id::text || ?)", [$seed])
-            ->limit(5)
-            ->get();
+        $events = Event::dailyRandom($seed)->get();
 
         return view('game.show', compact('events'));
     }

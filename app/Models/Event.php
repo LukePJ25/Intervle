@@ -15,4 +15,11 @@ class Event extends Model
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
+
+    public function scopeDailyRandom($query, $seed)
+    {
+        return $query
+            ->orderByRaw("md5(id::text || ?)", [$seed])
+            ->limit(5);
+    }
 }
