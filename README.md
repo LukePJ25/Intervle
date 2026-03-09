@@ -45,6 +45,8 @@ or
 ./vendor/bin/sail artisan migrate:fresh --seed
 ```
 
+At this point, you should be able to visit http://localhost/easy/today to demo the game. You may wish to use example data for a slightly more enjoyable demonstration, which can be read about below.
+
 ## Event Data Import
 I haven't included any datasets containing event information in this repository, though I have included a tool which allows you to import a simple CSV file containing event data.
 You can run the tool by using the following command;
