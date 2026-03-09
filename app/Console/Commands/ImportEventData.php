@@ -12,14 +12,14 @@ class ImportEventData extends Command
      *
      * @var string
      */
-    protected $signature = 'app:import-event-data';
+    protected $signature = 'events:import {file}';
 
     /**
      * The console command description.
      *
      * @var string
      */
-    protected $description = 'Command description';
+    protected $description = 'Import events from a CSV file';
 
     /**
      * Execute the console command.
