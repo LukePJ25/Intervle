@@ -44,7 +44,7 @@
     border: var(--border-event-card-idle);
     border-width: 0 0 0 1px;
     display: grid;
-    width: 64px;
+    min-width: 64px;
 }
 .reorder-control {
     font-size: 16px;
