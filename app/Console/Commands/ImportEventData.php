@@ -27,6 +27,11 @@ class ImportEventData extends Command
         while (($row = fgetcsv($handle)) !== false) {
             [$date, $description] = $row;
 
+            if (!strtotime($date)) {
+                $this->warn("Invalid date: $date");
+                continue;
+            }
+
             Event::firstOrCreate([
                 'date' => $date,
                 'description' => $description
