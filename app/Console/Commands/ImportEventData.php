@@ -13,6 +13,15 @@ class ImportEventData extends Command
 
     public function handle()
     {
-        //
+        $file = $this->argument('file');
+
+        $handle = fopen($file, 'r');
+
+        if (fgetcsv($handle) !== ['date', 'description']) {
+            $this->error();
+            return Command::FAILURE;
+        }
+
+        dd($handle);
     }
 }
