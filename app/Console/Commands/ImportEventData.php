@@ -41,5 +41,9 @@ class ImportEventData extends Command
         }
 
         fclose($handle);
+
+        $this->info("$count events successfully imported.");
+
+        return Command::SUCCESS;
     }
 }
