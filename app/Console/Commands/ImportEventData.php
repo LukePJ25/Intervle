@@ -22,6 +22,19 @@ class ImportEventData extends Command
             return Command::FAILURE;
         }
 
-        dd($handle);
+        $count = 0;
+
+        while (($row = fgetcsv($handle)) !== false) {
+            [$date, $description] = $row;
+
+            Event::firstOrCreate([
+                'date' => $date,
+                'description' => $description
+            ]);
+
+            $count++;
+        }
+
+        fclose($handle);
     }
 }
